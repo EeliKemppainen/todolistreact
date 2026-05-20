@@ -17,32 +17,43 @@ function App() {
   return (
     <>
       <h3>My Todolist</h3>
+
       <input
         placeholder="Description"
         name="description"
         value={todo.description}
-        onChange={inputChanged} />
+        onChange={inputChanged}
+      />
+
       <input
         placeholder="Date"
         name="date"
         value={todo.date}
-        onChange={inputChanged}/>
+        onChange={inputChanged}
+      />
+
       <input
         placeholder="Status"
         name="status"
         value={todo.status}
-        onChange={inputChanged}/>
+        onChange={inputChanged}
+      />
+
       <button onClick={addTodo}>Add</button>
+
+      <button onClick={() => setTodos([])}>Clear</button>
+
       <table>
         <tbody>
-        {
-        todos.map((todo, index) =>
-          <tr key={index}>
-            <td>{todo.description}</td>
-            <td>{todo.date}</td>
-            <td>{todo.status}</td>
-          </tr>)
-        }
+          {
+            todos.map((todo, index) =>
+              <tr key={index}>
+                <td>{todo.description}</td>
+                <td>{todo.date}</td>
+                <td>{todo.status}</td>
+              </tr>
+            )
+          }
         </tbody>
       </table>
     </>
